@@ -145,8 +145,24 @@ a {
    MkDocs 默认元素
    ========================================================= */
 
-/* 隐藏默认页脚 */
+/* 页脚：只显示一行版权，浅色小字 */
 footer {
+  max-width: calc(var(--diary-content-width) + 32px);
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  border-top: 1px solid #eee;
+  color: #999;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* 首页保持一句话的留白，不显示页脚 */
+body:has(.home) footer {
   display: none;
 }
 
