@@ -9,7 +9,6 @@ theme:
 nav:
   - 首页: index.md
   - 随记: notes/index.md
-  - 关于: about.md
 
 extra_css:
   - style.css
