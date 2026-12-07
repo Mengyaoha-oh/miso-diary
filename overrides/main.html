@@ -13,3 +13,7 @@
   {% endfor %}
 </ul>
 {% endblock %}
+
+{% block footer %}
+  {%- if config.copyright %}<p>{{ config.copyright }}</p>{%- endif %}
+{% endblock %}
