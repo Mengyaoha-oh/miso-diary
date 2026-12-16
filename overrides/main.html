@@ -1,5 +1,9 @@
 {% extends "base.html" %}
 
+{% block site_name %}
+<a class="navbar-brand" href="{{ nav.homepage.url|url }}"><span class="brand-prompt">~/</span><span lang="ja">{{ config.site_name }}</span></a>
+{% endblock %}
+
 {% block site_nav %}
 <ul class="nav navbar-nav">
   {% for item in nav %}
@@ -14,6 +18,20 @@
 </ul>
 {% endblock %}
 
+{# 不需要搜索和上一篇/下一篇 #}
+{% block search_button %}{% endblock %}
+{% block next_prev %}{% endblock %}
+
+{# 单栏布局：去掉左侧目录，文章顶部显示日期 #}
+{% block content %}
+<div class="col-12" role="main">
+  {%- if page.meta.date and not page.is_homepage %}
+  <p class="post-meta">{{ page.meta.date }}</p>
+  {%- endif %}
+  {% include "content.html" %}
+</div>
+{% endblock %}
+
 {% block footer %}
-  {%- if config.copyright %}<p>{{ config.copyright }}</p>{%- endif %}
+  {%- if config.copyright %}<p>{{ config.copyright | replace(config.site_name, '<span lang="ja">' ~ config.site_name ~ '</span>') }}</p>{%- endif %}
 {% endblock %}
