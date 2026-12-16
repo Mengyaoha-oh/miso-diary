@@ -1,0 +1,14 @@
+#!/bin/sh
+# 提交前：自动压缩 docs/ 里新加或改过的照片，并去掉 GPS 位置等信息。
+# 启用方法（每台电脑一次）：git config core.hooksPath scripts/git-hooks
+
+root=$(git rev-parse --show-toplevel)
+py="$root/.venv/bin/python"
+
+if ! "$py" -c "import PIL" 2>/dev/null; then
+  echo "✗ 没法处理照片：找不到 .venv 或 Pillow。"
+  echo "  先运行：python3 -m venv .venv && .venv/bin/pip install -r requirements.txt"
+  exit 1
+fi
+
+exec "$py" "$root/scripts/images.py" pre-commit

@@ -46,6 +46,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # 有照片还带着 GPS 位置等信息、或者太大，就停止发布
+      - name: Check photos
+        run: python scripts/images.py check docs
+
       - name: Build MkDocs site
         env:
           BOOKS_PASSWORD: ${{ secrets.BOOKS_PASSWORD }}
