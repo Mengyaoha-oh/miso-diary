@@ -19,6 +19,7 @@ markdown_extensions:
 hooks:
   - hooks/passwords.py
   - hooks/posts.py
+  - hooks/cache_bust.py
 
 plugins:
   - search
