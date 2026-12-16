@@ -28,12 +28,10 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# 生成网站和发布分成两个 job：发布 job 启动时，上传的网站文件已经在 GitHub 登记好，
+# 避免同一个 job 里紧接着查找时偶尔出现 "No artifacts named github-pages"。
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -63,6 +61,15 @@ jobs:
         with:
           path: site
 
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    runs-on: ubuntu-latest
+
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
